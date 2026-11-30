@@ -11,6 +11,7 @@
 Escape hatch for a deliberate deletion: touch ~/.claude/state/deadlines-guard/ALLOW_SHRINK
 (the next post check accepts the smaller file once, then deletes the flag).
 """
+from __future__ import annotations  # lets Apple's Python 3.9 (the Mac default python3) run this file
 import json, os, re, shlex, sys
 from pathlib import Path
 

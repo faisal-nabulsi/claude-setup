@@ -24,6 +24,7 @@ Env (GitHub repo secrets): NTFY_TOPIC (your ntfy topic), CANVAS_TOKEN (optional)
 NTFY_SERVER (optional, default https://ntfy.sh), NTFY_TOKEN (optional, protected topics).
 Test hooks: HB_TEST_NOW=YYYY-MM-DDTHH:MM (local time), HB_DRY_RUN=1.
 """
+from __future__ import annotations  # lets Apple's Python 3.9 (the Mac default python3) run this file
 import json
 import os
 import re

@@ -31,6 +31,7 @@ Usage (with the venv's python):
   reader.py --dry-run   fetch and print what would change; writes nothing
   reader.py             fetch, update both copies, commit + push both repos
 """
+from __future__ import annotations  # lets Apple's Python 3.9 (the Mac default python3) run this file
 import argparse, getpass, hashlib, json, re, subprocess, sys
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta

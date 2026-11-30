@@ -14,6 +14,7 @@ deadlines guard hook:
      stamp wins; with no stamps, the tracker copy wins (it is the one humans
      edit) and the conflict is reported.
 """
+from __future__ import annotations  # lets Apple's Python 3.9 (the Mac default python3) run this file
 import hashlib, json
 from pathlib import Path
 
