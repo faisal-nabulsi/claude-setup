@@ -337,7 +337,7 @@ def plist(name: str, argv: list[str], schedule: dict) -> dict:
         },
         "StandardOutPath": f"{HOME}/Library/Logs/lifevault-{name}.log",
         "StandardErrorPath": f"{HOME}/Library/Logs/lifevault-{name}.log",
-        "ProcessType": "Background",
+        "ProcessType": "Standard",
         "LowPriorityIO": True,
         "Nice": 5,
     }

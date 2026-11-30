@@ -23,7 +23,7 @@
     <dict><key>Hour</key><integer>21</integer><key>Minute</key><integer>0</integer></dict>
   </array>
   <key>RunAtLoad</key><false/>
-  <key>ProcessType</key><string>Background</string>
+  <key>ProcessType</key><string>Standard</string>
   <key>StandardOutPath</key><string>{{HOME}}/Library/Logs/assignment-watch.log</string>
   <key>StandardErrorPath</key><string>{{HOME}}/Library/Logs/assignment-watch.log</string>
 </dict>

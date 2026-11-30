@@ -24,7 +24,7 @@
     <dict><key>Hour</key><integer>22</integer><key>Minute</key><integer>20</integer></dict>
   </array>
   <key>RunAtLoad</key><false/>
-  <key>ProcessType</key><string>Background</string>
+  <key>ProcessType</key><string>Standard</string>
   <key>StandardOutPath</key><string>{{HOME}}/Library/Logs/gradescope-reader.log</string>
   <key>StandardErrorPath</key><string>{{HOME}}/Library/Logs/gradescope-reader.log</string>
 </dict>
