@@ -4,8 +4,9 @@
 Usage:
   python3 verify/mark_done.py "<search text or id>" [--note "uploaded on Canvas"] [--dry-run]
 
-Finds open (not done) entries whose id equals the query or whose label
-contains it (case-insensitive). Exactly one match is required; otherwise the
+If the query equals a row id exactly, that row is used (label text is not
+searched). Otherwise finds open (not done) entries whose label contains the
+query (case-insensitive). Exactly one match is required; otherwise the
 matches are listed and nothing changes. The entry gets done: true, a done_at
 timestamp, and a "DONE <m/d> ... DO NOT RE-ADD" label, then both copies are
 union-merged. Afterwards, commit and push both repos.
@@ -25,7 +26,18 @@ def main() -> int:
 
     merged, _ = merge_rows(load(PATHS["tracker"]), load(PATHS["heartbeat"]))
     q = a.query.lower()
-    hits = [r for r in merged if not r.get("done") and (r["id"] == a.query or q in r["label"].lower())]
+    # An exact id wins: other rows' labels may mention this id as text.
+    exact = [r for r in merged if r["id"] == a.query]
+    if exact:
+        hits = [r for r in exact if not r.get("done")]
+        if not hits:
+            r = exact[0]
+            when = (r.get("done_at") or "?").replace("T", " ")
+            print(f"already done: {r['id']}  (done_at {when})  {r['label'][:90]}")
+            print("nothing changed")
+            return 0
+    else:
+        hits = [r for r in merged if not r.get("done") and q in r["label"].lower()]
     if len(hits) != 1:
         print(f"{len(hits)} open matches for {a.query!r}; need exactly 1. Use the id to pick one:")
         for r in hits[:20]:
